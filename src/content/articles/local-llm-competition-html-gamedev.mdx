@@ -1,0 +1,95 @@
+---
+title: "Battle of the local models: the 2026 HTML5 game dev tournament"
+description: A competitive tournament testing the coding capabilities of popular local LLMs, specifically focused on the automated generation of HTML5 games.
+pubDate: 2026-11-29T17:19:35
+categories: ["LLM", "HTML5", "game development", "local LLMs"]
+---
+
+A competitive tournament testing the coding capabilities of popular local LLMs, specifically focused on the automated generation of HTML5 games
+
+## Test setup
+
+All inferences were performed on my daily LLM server called _Farelka_.
+
+### Hardware
+
+| Component | Specification |
+| :--- | :--- |
+| **CPU** | AMD Ryzen 9 5900X 12-Core Processor |
+| **RAM** | 96 GB DDR4 running at 3200 MHz |
+| **GPU** | NVIDIA GeForce RTX 5090 32 GB VRAM |
+| **Storage** | 2 TB NVMe (maxed out transfer rate for AM4 sockets) |
+
+### Software
+
+| Software | Specification |
+| :--- | :--- |
+| **OS** | Arch Linux |
+| **Inference engine** | Ollama |
+| **Harness** | OpenCode |
+
+## Models
+
+> **Note about quantization:** I use standard variants for all models (whatever <a href="https://ollama.com" target="_blank">ollama.com</a> recommends in `latest` tag).
+
+### Heavyweight
+
+| Model | Parameters | Context|
+| :--- | :--- | :--- |
+| **Nemotron 3.5 Super** | 120b | 262k |
+| **Ornith-1.5** | 122b | 262k |
+| **deepseek-r1** | 70b | 262k |
+| **ripple-preview** | 65b | 262k |
+
+### Middleweight
+
+| Model | Parameters | Context|
+| :--- | :--- | :--- |
+| **inkling-2-mini** | 26b | 262k |
+| **qwen3.8** | 27b | 262k |
+| **muse-glimmer** | 30b | 262k |
+| **gemma4** | 31b | 262k |
+
+## Skills
+
+```json
+{
+  "$schema": "https://skill-set.md/schema/draft/skill-set.schema.json",
+  "name": "phaser",
+  "version": "1.0.0",
+  "description": "Skills for phaser.",
+  "skills": [
+    "phaserjs/phaser@game-setup-and-config",
+    "gamedev-skills/awesome-gamedev-agent-skills@platformer",
+    "gamedev-skills/awesome-gamedev-agent-skills@phaser-arcade-physics"
+  ]
+}
+```
+
+## Games
+
+### 2D platformer
+
+Prompt: 
+
+```
+Task: Create a Proof of Concept (PoC) for a simple 2D platformer game.
+
+Gameplay Mechanics:
+
+Controls: Smooth movement and jumping functionality using the arrow keys.
+Objective: The player starts on the lowest platform and must navigate upward to reach the top.
+Win Condition: A collectible "key" object is located on the highest platform. Collecting this key triggers a "Success" state and ends the game.
+Enemy AI: Include one enemy that patrols the platforms and attempts to collide with (kill) the player. The enemy must have the ability to jump to other platforms.
+Interactions: The player can avoid the enemy, but combat is not allowed (no jumping on the enemy and no shooting/projectiles).
+
+Technical Constraints:
+
+Graphics: Use zero external assets. All entities (player, enemy, platforms, key) must be rendered as simple 2D colored boxes.
+Level Design: A single, static level with no horizontal scrolling.
+Platform: The implementation should be optimized for desktop browsers only.
+
+Testing:
+You can run playwright browser tests through the mcp.
+Check if everything works as expected.
+```

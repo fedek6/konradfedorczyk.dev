@@ -57,6 +57,10 @@ const {
         @include typography.font("base", "2xl", "normal");
       }
 
+      :global(:last-child) {
+        margin-bottom: 0;
+      }
+
 
       margin-bottom: spacing.space(2);
     }
@@ -194,6 +198,10 @@ const {
 
     &.no-margin-on-first :global(:first-child) {
       margin-top: spacing.space(0);
+    }
+
+    :global(strong) {
+      font-weight: 600;
     }
   }
 

@@ -79,23 +79,29 @@ All inferences were performed on my daily LLM server called _Farelka_.
 Prompt: 
 
 ```
-Task: Create a Proof of Concept (PoC) for a simple 2D platformer game.
+Task: Develop a 2D platformer Proof of Concept (PoC).
 
-Gameplay Mechanics:
+Requirements:
 
-Controls: Smooth movement and jumping functionality using the arrow keys.
-Objective: The player starts on the lowest platform and must navigate upward to reach the top.
-Win Condition: A collectible "key" object is located on the highest platform. Collecting this key triggers a "Success" state and ends the game.
-Enemy AI: Enemies that patrol every platform and attempt to collide with (kill) the player.
-Interactions: The player can avoid the enemy, but combat is not allowed (no jumping on the enemy and no shooting/projectiles).
+1. Mechanics & Logic
 
-Technical Constraints:
+Movement: Implement arrow-key controls for smooth horizontal movement and jumping.
+Level Flow: Design a vertical progression consisting of 5 platforms.
+Win State: Trigger a "Success" state and terminate the game session upon collection of a golden "key" located on the uppermost platform.
+Enemy Behavior: Implement patrolling enemies that move between the left and right edges of every platform.
+Collision Rules:
+Enemy-to-Player collision = Player defeat.
+Prohibited: Player-to-Enemy combat (no jumping on enemies, no shooting/projectiles).
 
-Graphics: Use zero external assets. All entities (player, enemy, platforms, key) must be rendered as simple 2D colored boxes. Resolution should be 1024x768.
-Level Design: A single, static level with no horizontal scrolling.
-Platform: The implementation should be optimized for desktop browsers only.
+2. Technical Specifications
 
-Testing:
-You can run playwright browser tests through the mcp.
-Check if everything works as expected.
+Rendering: Use strictly primitive 2D colored boxes for all assets (Player, Enemy, Platform, Key). Zero external assets allowed.
+Resolution: Fixed 1024x768.
+Camera: Static viewport; no horizontal scrolling.
+Compatibility: Desktop browser optimization.
+
+3. Verification
+
+Automated Testing: Execute Playwright browser tests via MCP.
+Validation Criteria: Verify movement fluidity, collision detection accuracy, and win-state triggering.
 ```
